@@ -4,11 +4,28 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRLV8TND0G"></script>
 <script>
+  (function () {
+    var internal = false;
+    try {
+      var q = new URLSearchParams(location.search).get('internal');
+      if (q === '1') localStorage.setItem('sn_internal', '1');
+      if (q === '0') localStorage.removeItem('sn_internal');
+      internal = localStorage.getItem('sn_internal') === '1';
+      if (q !== null) {
+        var u = new URL(location.href);
+        u.searchParams.delete('internal');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    window.__snInternal = internal;
+  })();
+</script>
+<script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-BRLV8TND0G');
+  gtag('config', 'G-BRLV8TND0G', window.__snInternal ? { traffic_type: 'internal' } : {});
 </script>
 <meta charset="utf-8">
 <meta name="card-summary" content="演奏の動画リンクと楽譜を、曲ごとにまとめるコツ">
